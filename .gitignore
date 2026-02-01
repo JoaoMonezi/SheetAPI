@@ -1,36 +1,52 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# next.js
+# --- DEPENDÊNCIAS & BUILDS ---
+node_modules
 /.next/
 /out/
-
-# production
 /build
+/dist
+.vercel
+*.tsbuildinfo
+next-env.d.ts
 
-# misc
-.DS_Store
-*.pem
+# --- SEGURANÇA & VARIÁVEIS DE AMBIENTE (CRÍTICO) ---
+# Nunca suba tokens de acesso ou chaves privadas!
+.env
+.env*.local
+.env.example
 
-# debug
+# Chaves do Google Cloud (Service Account JSON)
+# Bloqueia todos os JSONs por segurança, mas abre exceção para os de config do projeto
+*.json
+!package.json
+!tsconfig.json
+!composer.json
+!*.schema.json
+
+# --- DATABASE (DRIZZLE) ---
+# O Drizzle guarda migrações em /drizzle, essas devem ser versionadas.
+# Mas logs de erro ou DBs locais de teste devem ser ignorados.
+*.db
+*.sqlite
+
+# --- HIBRIDISMO & FERRAMENTAS (PYTHON + CLOUD) ---
+# Caso você use scripts Python para processar dados do Drive
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env/
+.python-version
+
+# --- LOGS & DEBUG ---
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
+.DS_Store
+*.pem
 
-# local env files
-.env*.local
-.env
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# --- IDE FILES ---
+.idea
+.vscode/
+*.swp
+*.bak
